@@ -1,0 +1,510 @@
+<!DOCTYPE html><html class="dark" lang="zh-TW" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#201f1f",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#956700",
+                    "inverse-on-surface": "#313030",
+                    "on-error": "#690005",
+                    "surface-container-highest": "#353534",
+                    "outline": "#ab8985",
+                    "on-tertiary-container": "#fff3e5",
+                    "on-error-container": "#ffdad6",
+                    "background": "#131313",
+                    "primary-fixed": "#ffdad6",
+                    "tertiary-fixed": "#ffdeac",
+                    "secondary": "#ffbf81",
+                    "primary-fixed-dim": "#ffb3ac",
+                    "on-secondary-container": "#653900",
+                    "on-tertiary-fixed": "#281900",
+                    "error-container": "#93000a",
+                    "surface-variant": "#353534",
+                    "surface-tint": "#ffb3ac",
+                    "on-primary-fixed": "#410003",
+                    "secondary-fixed-dim": "#ffb870",
+                    "on-primary-container": "#fff2f0",
+                    "surface-container-low": "#1c1b1b",
+                    "on-primary-fixed-variant": "#930010",
+                    "secondary-container": "#ff9800",
+                    "inverse-surface": "#e5e2e1",
+                    "primary": "#ffb3ac",
+                    "surface-dim": "#131313",
+                    "surface": "#131313",
+                    "on-tertiary-fixed-variant": "#604100",
+                    "on-secondary-fixed-variant": "#693c00",
+                    "on-tertiary": "#432c00",
+                    "inverse-primary": "#ba1a20",
+                    "outline-variant": "#5b403d",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary": "#4a2800",
+                    "on-background": "#e5e2e1",
+                    "tertiary-fixed-dim": "#ffba38",
+                    "on-primary": "#680008",
+                    "secondary-fixed": "#ffdcbe",
+                    "surface-bright": "#393939",
+                    "primary-container": "#d32f2f",
+                    "tertiary": "#ffba38",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-lowest": "#0e0e0e",
+                    "on-secondary-fixed": "#2c1600",
+                    "on-surface-variant": "#e4beba"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "lg": "48px",
+                    "md": "24px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "xl": "80px",
+                    "container-max": "1200px",
+                    "xs": "4px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "body-md": ["Work Sans"],
+                    "title-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "label-caps": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "title-sm": ["20px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hero-gradient {
+            background: linear-gradient(rgba(19, 19, 19, 0.6), rgba(19, 19, 19, 0.95)), url('https://lh3.googleusercontent.com/aida/ADBb0ujeH5O2ocOGIGZUf28fu5qX4ttSR4vs7YzBxWcj4d54zVerknDsv6scwd_uHil4ZKDZA6_JWli4kewNY2EeIRjJPIGg1UjfZbifudY-WlNEm_4O71XEv5bxcEf6gkE_SyXDWyA255LAzNco3Xo7e2pzkAjDfytShpHY7JA96FpMFUh2ziE9R36BG-JE0tznCR13kki1SpGegYOrQl8B__IGmtVcc-1D4FeDWYaEFB-MFKjVaJCWvQsG6Biz_zCDpg8nDZ9kHpNF');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(2rem);
+            transition: all 0.8s ease-out;
+        }
+        .reveal-on-scroll.is-revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .toast-enter {
+            animation: toast-enter 0.3s ease-out forwards;
+        }
+        .toast-exit {
+            animation: toast-exit 0.3s ease-in forwards;
+        }
+        @keyframes toast-enter {
+            from { opacity: 0; transform: translateY(100%); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes toast-exit {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(100%); }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        .nav-link.active {
+            color: #ffbf81 !important; /* secondary color */
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md">
+<!-- TopAppBar -->
+<header id="main-header" class="bg-zinc-950/80 backdrop-blur-md border-b border-white/10 docked full-width top-0 sticky z-50 transition-all duration-300">
+<div class="flex justify-between items-center w-full px-6 py-4 max-w-[1200px] mx-auto">
+<div class="text-2xl font-black text-white tracking-tighter z-50">SS Fried Chicken</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="nav-link active font-inter tracking-tight font-medium uppercase text-sm text-white/80 hover:text-secondary transition-all duration-300" href="#home">Home</a>
+<a class="nav-link font-inter tracking-tight font-medium uppercase text-sm text-white/80 hover:text-secondary transition-all duration-300" href="#portfolio">Portfolio</a>
+<a class="nav-link font-inter tracking-tight font-medium uppercase text-sm text-white/80 hover:text-secondary transition-all duration-300" href="#restaurant">Restaurant</a>
+<a class="nav-link font-inter tracking-tight font-medium uppercase text-sm text-white/80 hover:text-secondary transition-all duration-300" href="#contact">Contact</a>
+</nav>
+<div class="flex items-center gap-4 z-50">
+<button onclick="showToast('即將推出線上訂購功能！')" class="hidden md:block bg-secondary-container text-on-secondary-container font-label-caps px-6 py-2 rounded hover:bg-secondary-fixed transition-colors active:scale-95">Get Started</button>
+<button id="mobile-menu-btn" class="md:hidden text-white p-2">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Menu Overlay -->
+<div id="mobile-menu" class="fixed inset-0 bg-zinc-950 flex flex-col items-center justify-center gap-8 opacity-0 pointer-events-none transition-opacity duration-300 z-40">
+<a onclick="toggleMobileMenu()" class="nav-link active font-display-lg text-white hover:text-secondary transition-colors" href="#home">Home</a>
+<a onclick="toggleMobileMenu()" class="nav-link font-display-lg text-white hover:text-secondary transition-colors" href="#portfolio">Portfolio</a>
+<a onclick="toggleMobileMenu()" class="nav-link font-display-lg text-white hover:text-secondary transition-colors" href="#restaurant">Restaurant</a>
+<a onclick="toggleMobileMenu()" class="nav-link font-display-lg text-white hover:text-secondary transition-colors" href="#contact">Contact</a>
+<button onclick="showToast('即將推出線上訂購功能！'); toggleMobileMenu()" class="mt-4 bg-secondary-container text-on-secondary-container font-label-caps px-8 py-3 rounded-full hover:bg-secondary-fixed transition-colors active:scale-95 text-xl">Get Started</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[800px] flex items-center justify-center overflow-hidden" id="home">
+<div class="absolute inset-0 z-0 hero-gradient"></div>
+<div class="relative z-10 max-w-[1200px] mx-auto px-6 text-center reveal-on-scroll">
+<span class="font-label-caps text-secondary uppercase tracking-[0.2em] mb-4 block">歡迎來到 SS Fried Chicken</span>
+<h1 class="font-display-lg text-white mb-6 leading-tight">專門提供香脆、多汁、令人回味無窮的炸雞餐廳</h1>
+<p class="font-body-md text-on-surface-variant max-w-2xl mx-auto mb-10 text-lg">我們提供高品質的炸雞，搭配獨家調味，每日新鮮現做。以實惠的價格，帶給您美味又舒適的用餐體驗，盡在 SS Fried Chicken</p>
+<div class="flex flex-col md:flex-row gap-4 justify-center">
+<a class="bg-secondary-container text-on-secondary-container font-label-caps px-10 py-4 rounded hover:bg-secondary-fixed transition-all active:scale-95 inline-flex items-center gap-2" href="#portfolio">
+                    瀏覽作品集 <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- Portfolio Bento Grid -->
+<section class="py-xl bg-background" id="portfolio">
+<div class="max-w-[1200px] mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4 reveal-on-scroll">
+<div class="text-left">
+<h2 class="font-headline-md text-white mb-2">精選作品 Selected Works</h2>
+<div class="h-1 w-20 bg-primary-container"></div>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-md text-right">以香濃美味的口感，我們提供高品質的炸雞。</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 reveal-on-scroll" style="transition-delay: 0.2s;">
+<!-- Large Feature -->
+<div class="md:col-span-2 md:row-span-2 group relative overflow-hidden rounded bg-surface-container aspect-square md:aspect-auto">
+<img alt="SS Fried Chicken Bowls Series" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0uhFNXcPjDm4xZVgdD1Ad6frRnh2gxFsQc1-fiSbHu-BjmwHjG4ukpnfkSkAtqTWSmjnZ4iXO-E8UzG7bCye-pNsIj9E9y6fDVc21gvyrHY9QNhNYFj0zVj6kuXuiaVeqLdVtk5hwLNiQDd5q7FOvDo-BTAEgpNrstrA7JbXHU_R_1s16thU31iIFY3MJ2x4HV-jUHXVCWrqc910dbIO1GYQ7pA-bj_jUGFNd1ce_tp7WlZ809oN2uJesNpoN9sb_J6vNDtaGaOB">
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-60"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<span class="text-secondary font-label-caps text-xs border border-secondary px-2 py-1">受歡迎</span>
+<h3 class="text-white font-title-sm mt-3">一份胡椒雞肉飯和一份咖哩雞肉飯</h3>
+</div>
+</div>
+<!-- Small Grid Items -->
+<div class="group relative overflow-hidden rounded bg-surface-container aspect-square">
+<img alt="SS Fried Chicken signature spicy dish" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ug8k6x3qyVcQSclCv9YWgJxdc7dfN04py4aFz1iRh9-znNzN2V4carlOPuVFS-Xs4K62pR5qYCtNMXURsA9_K0yfHnuizVoA8do-Ps6yeA7YY_G87AO28X8f8gJ_f4rkJbcjyzSGtA5LoNWQQ2hWoyvw51MeWmQbsJzvN1pjWU674CUp3QQNBEPvIQ6S6piaT42U06D1YNlt_wu-UX1LARDL8n0RYGRu1CsQ6QAYZb1akr9l3wa8XbYbFr2livDu69M1eZyY0ok">
+<div class="absolute inset-0 bg-zinc-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded bg-surface-container aspect-square">
+<img alt="SS Fried Chicken Box Presentation" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ugKcvF0XbNDTits8qG_ibgjcFbHUK3qZQByfJcakGSokrv02FVNjZ7_NIOHB7vlUTqgbigBqTZa7XEdqSpv-GimWGuVVKwgEcPvJC_krj8W8NY-KdjoPW9qHE5iqi1d8W-avvSHPhPQbgx4MntVuCc1VLl2rA9pc_mM0K699Io5Q-dogiKnw7Ru-Yb9p1W4dhiOuLcOnmxnWqkcnV-ZltxsHITvqJMcvC-CRf-PJs6NEDZWVkAZ0NAxY914SC1QbaoTHkAzFDjH">
+<div class="absolute inset-0 bg-zinc-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-4xl">zoom_in</span>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded bg-surface-container aspect-square md:col-span-2">
+<img alt="Minimalist Aesthetic" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida/ADBb0ujazssA1cStk1Kvps7vKhhmVnWTznAWxSi0vfz0gULxKhWut_RtZqdA_b2su9HmhfNF5-1CDlLb_EntRZRaQxk7WKYasxQHovBzTXhZNpoq17l_BBEEbsIcqQZb96453PRHWXBg2SeHemTyjEmc8pUX6-RstpPu_L40M_M8P8__xdiVIr7LtoxCcCJFOsWTouXt_uHYt6SF_GQmzplsyVeimOJADn9SSVCSIel5fXydvrI4SRf9X406kfZds0V6q6hpZXFcVbxj">
+<div class="absolute inset-0 bg-gradient-to-t from-zinc-950/80 to-transparent p-6 flex flex-col justify-end">
+<span class="text-secondary font-label-caps text-xs border border-secondary px-2 py-1 w-fit mb-2">受歡迎</span>
+<h3 class="text-white font-title-sm">一盤炸雞</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Restaurant Section -->
+<section class="py-xl bg-surface-container-lowest border-y border-outline-variant/10" id="restaurant">
+<div class="max-w-[1200px] mx-auto px-6">
+<div class="flex flex-col items-center text-center mb-16 reveal-on-scroll">
+<span class="material-symbols-outlined text-secondary mb-4 text-4xl" style="font-variation-settings: &quot;FILL&quot; 1;">restaurant</span>
+<h2 class="font-display-lg text-white mb-4">特色美食體驗</h2>
+<p class="font-body-md text-on-surface-variant max-w-2xl">在舒適輕鬆的用餐空間中，享受我們用心製作的招牌炸雞</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center reveal-on-scroll" style="transition-delay: 0.2s;">
+<div class="relative group rounded overflow-hidden shadow-2xl float-anim">
+<img alt="SS Fried Chicken Special Platter with Rice" class="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida/ADBb0uiFjivn7qVfxN83ewQVadh2qd8mZ-u7LfXVufr-h3S--JIt_5CItKzmIdGqxPkoVF4W7_hckEGaFfSQysN1svRelP_-R2916gTc-OdkQtf_2Z0PECsBO1c0_F1UMZbBkxg8ykpF-l6tgxDeSTLMvo9wTzs9_V5SbJYflrp5spJzY7lp8-mlI3KJXL4GmvBO1GbMqNKbR-Xkmn7WozUsdXRe7nxu26KmBIOe4gKs9BvlMMGVN1Mfw8VTpcd_MZbhXY3Ze1CHWOA">
+<div class="absolute inset-0 bg-primary-container/10 mix-blend-overlay"></div>
+</div>
+<div class="space-y-10">
+<div class="bg-surface-container p-8 rounded border-l-4 border-primary transition-all hover:bg-surface-container-high">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-white">招牌炸雞套餐</h3>
+<span class="text-secondary font-bold text-2xl">$199+</span>
+</div>
+<p class="text-on-surface-variant mb-8 text-lg">嚴選新鮮雞肉，搭配獨家秘製調味，打造外酥內嫩的完美口感，帶來滿滿的美味享受。</p>
+<ul class="space-y-4">
+<li class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: &quot;FILL&quot; 1;">circle</span>
+<span class="text-on-surface">經典原味酥脆炸雞</span>
+</li>
+<li class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: &quot;FILL&quot; 1;">circle</span>
+<span class="text-on-surface">香辣風味炸雞（微辣／中辣可選）</span>
+</li>
+<li class="flex items-center gap-4 text-white">
+<span class="material-symbols-outlined text-secondary text-base" style="font-variation-settings: &quot;FILL&quot; 1;">circle</span>
+<span class="text-on-surface">搭配特製醬料與清爽配菜</span>
+</li>
+</ul>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-surface-container p-6 rounded border border-outline-variant/30 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-3 text-3xl">wine_bar</span>
+<h4 class="text-white font-title-sm mb-1"> 精選套餐</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Package options</p>
+</div>
+<div class="bg-surface-container p-6 rounded border border-outline-variant/30 text-center flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary mb-3 text-3xl">event_seat</span>
+<h4 class="text-white font-title-sm mb-1">舒適用餐空間</h4>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Comfortable dining space</p>
+</div>
+</div>
+<button onclick="showToast('訂購功能準備中！')" class="w-full bg-secondary-container text-on-secondary-container font-headline-md py-5 rounded hover:bg-secondary-fixed transition-all active:scale-[0.98]">
+                        立即訂購
+                    </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Location Section -->
+<section class="py-xl" id="contact">
+<div class="max-w-[1200px] mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<div class="space-y-10 reveal-on-scroll">
+<div>
+<h2 class="font-headline-md text-white mb-6">聯絡我們 Contact Information</h2>
+<p class="text-on-surface-variant text-lg">不論是點餐還是任何問題，歡迎隨時聯繫我們，我們樂意為您服務！</p>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-6 p-6 bg-surface-container-low rounded group transition-colors hover:bg-surface-container">
+<div class="w-14 h-14 rounded bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">location_on</span>
+</div>
+<div>
+<h4 class="text-white font-title-sm mb-1">公司地址</h4>
+<p class="text-on-surface-variant">Jl. Gusti Situt Mahmud No.80, Siantan Tengah,&nbsp;<div>Kec. Pontianak Utara, Kota Pontianak,&nbsp;<div>Kalimantan Barat 78242, Indonesia</div></div></p>
+</div>
+</div>
+<div class="flex items-center gap-6 p-6 bg-surface-container-low rounded group transition-colors hover:bg-surface-container">
+<div class="w-14 h-14 rounded bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">call</span>
+</div>
+<div>
+<h4 class="text-white font-title-sm mb-1">諮詢專線</h4>
+<p class="text-on-surface-variant">+62 851-8245-7771</p>
+</div>
+</div>
+<div class="flex items-center gap-6 p-6 bg-surface-container-low rounded group transition-colors hover:bg-surface-container">
+<div class="w-14 h-14 rounded bg-primary-container/20 flex items-center justify-center text-primary group-hover:bg-primary-container group-hover:text-white transition-colors">
+<span class="material-symbols-outlined text-2xl">mail</span>
+</div>
+<div>
+<h4 class="text-white font-title-sm mb-1">電子信箱</h4>
+<p class="text-on-surface-variant">SSfried_chicken@gmail.com</p>
+</div>
+</div>
+</div>
+</div>
+<div class="h-full min-h-[500px] rounded overflow-hidden border border-outline-variant/30 relative reveal-on-scroll" style="transition-delay: 0.2s;">
+<img alt="Map location" class="w-full h-full object-cover grayscale brightness-50 hover:grayscale-0 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQcN08YxOkCpe7j_CMAplrkuelboXtCWFYl3jxUU20AutEb7cAq120aBHZW_irFEH7OTeCkiQL74QGW9tBUkagxBe_lrgkyxk-a10HjdoCOn2pnZWSgelqmJfUdolJ3RaNqlbzTePylCMGmvIx-hGlEA7dfVSWt5daLZ7z8NYZuL565RYCPWhXl7bChnKK0F6SU5KCtGrFBgvIvX6eAWFYt0CLOtwtQtWJFCIDIkUUdbo50y-k_KKTAvPoTLztZXIMLMCWEtSLGQ">
+<div class="absolute inset-0 bg-primary-container/5 pointer-events-none"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-white/5 py-16">
+<div class="max-w-[1200px] mx-auto px-6 reveal-on-scroll">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+<div class="col-span-1 md:col-span-2">
+<div class="text-2xl font-black text-white tracking-tighter mb-6 uppercase">SS Fried chicken</div>
+<p class="text-on-surface-variant max-w-sm font-body-md text-base leading-relaxed">
+                    融合經典風味與現代料理，為您帶來極致的美味享受。酥脆每一口，滿足每一刻
+                </p>
+</div>
+<div>
+<h4 class="text-white font-label-caps mb-8 text-xs uppercase tracking-[0.2em]">法律資訊 Legal</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Privacy Policy</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-white font-label-caps mb-8 text-xs uppercase tracking-[0.2em]">社群追蹤 Follow</h4>
+<ul class="space-y-4">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">Instagram</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors text-sm" href="#">LinkedIn</a></li>
+</ul>
+</div>
+</div>
+<div class="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="text-zinc-600 text-xs font-body-md">
+                © 2024 CreativeAgency. All rights reserved.
+            </p>
+<div class="flex gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">public</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Back to Top Button -->
+<button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 left-6 bg-secondary-container text-on-secondary-container p-3 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300 z-[90] hover:bg-secondary-fixed active:scale-95 flex items-center justify-center">
+    <span class="material-symbols-outlined">arrow_upward</span>
+</button>
+
+<!-- Lightbox -->
+<div id="lightbox" class="fixed inset-0 z-[110] bg-zinc-950/90 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 flex items-center justify-center cursor-pointer" onclick="closeLightbox()">
+    <button class="absolute top-6 right-6 text-white hover:text-secondary transition-colors" onclick="closeLightbox()">
+        <span class="material-symbols-outlined text-4xl">close</span>
+    </button>
+    <img id="lightbox-img" src="" alt="Zoomed Image" class="max-w-[90%] max-h-[90vh] object-contain rounded scale-95 transition-transform duration-300">
+</div>
+
+<div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+<script>
+    // Scroll Effects (Header, Back to Top, Nav Highlight)
+    const header = document.getElementById('main-header');
+    const backToTop = document.getElementById('back-to-top');
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+        // Header & Back to top visibility
+        if (window.scrollY > 50) {
+            header.classList.add('shadow-lg', 'bg-zinc-950/95');
+            header.classList.remove('bg-zinc-950/80');
+            backToTop.classList.remove('opacity-0', 'pointer-events-none');
+            backToTop.classList.add('opacity-100', 'pointer-events-auto');
+        } else {
+            header.classList.remove('shadow-lg', 'bg-zinc-950/95');
+            header.classList.add('bg-zinc-950/80');
+            backToTop.classList.add('opacity-0', 'pointer-events-none');
+            backToTop.classList.remove('opacity-100', 'pointer-events-auto');
+        }
+
+        // Active Nav Link
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (scrollY >= (sectionTop - sectionHeight / 3)) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${current}`) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    // Lightbox Functionality
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const portfolioItems = document.querySelectorAll('#portfolio .group');
+
+    portfolioItems.forEach(item => {
+        const img = item.querySelector('img');
+        if (img) {
+            item.classList.add('cursor-pointer');
+            item.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.remove('opacity-0', 'pointer-events-none');
+                lightbox.classList.add('opacity-100', 'pointer-events-auto');
+                setTimeout(() => lightboxImg.classList.replace('scale-95', 'scale-100'), 50);
+            });
+        }
+    });
+
+    function closeLightbox() {
+        lightboxImg.classList.replace('scale-100', 'scale-95');
+        lightbox.classList.remove('opacity-100', 'pointer-events-auto');
+        lightbox.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const menuIcon = mobileMenuBtn.querySelector('span');
+    
+    let isMenuOpen = false;
+
+    function toggleMobileMenu() {
+        isMenuOpen = !isMenuOpen;
+        if (isMenuOpen) {
+            mobileMenu.classList.remove('opacity-0', 'pointer-events-none');
+            mobileMenu.classList.add('opacity-100', 'pointer-events-auto');
+            menuIcon.textContent = 'close';
+            document.body.style.overflow = 'hidden';
+        } else {
+            mobileMenu.classList.add('opacity-0', 'pointer-events-none');
+            mobileMenu.classList.remove('opacity-100', 'pointer-events-auto');
+            menuIcon.textContent = 'menu';
+            document.body.style.overflow = '';
+        }
+    }
+
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+    // Toast Notification
+    function showToast(message) {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'bg-surface-container-high text-white px-6 py-4 rounded shadow-2xl flex items-center gap-3 border border-outline-variant/30 toast-enter';
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-secondary">check_circle</span>
+            <span class="font-body-md">${message}</span>
+        `;
+        
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.replace('toast-enter', 'toast-exit');
+            setTimeout(() => toast.remove(), 300); // Wait for exit animation
+        }, 3000);
+    }
+
+    // Intersection Observer for Scroll Animations
+    const observerOptions = {
+        root: null,
+        rootMargin: '0px',
+        threshold: 0.15
+    };
+
+    const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                observer.unobserve(entry.target); // Stop observing once revealed
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+</body></html>
